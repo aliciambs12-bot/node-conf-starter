@@ -4,11 +4,11 @@
     {
       "name": "Lint on Save",
       "trigger": "PostFileSave",
-      "description": "Runs ESLint across the project whenever a JavaScript/TypeScript file is saved.",
+      "description": "Lints only the file that was just saved and applies auto-fixes.",
       "matcher": "\\.(ts|tsx|js|jsx|mjs)$",
       "action": {
-        "type": "command",
-        "command": "npm run lint"
+        "type": "agent",
+        "prompt": "A code file was just saved. Run ESLint on ONLY that saved file using the project's flat config, e.g. `npx eslint \"<path-to-saved-file>\" --fix`. Apply auto-fixable issues, then briefly report any remaining problems for that file. Do not lint the rest of the repository."
       }
     }
   ]
