@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Test on Create",
+      "trigger": "PostFileCreate",
+      "description": "Runs the server and client test suites whenever a new JavaScript/TypeScript file is created.",
+      "matcher": "\\.(ts|tsx|js|jsx|mjs)$",
+      "action": {
+        "type": "command",
+        "command": "npm run test"
+      }
+    }
+  ]
+}
